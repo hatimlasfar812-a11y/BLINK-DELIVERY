@@ -1,0 +1,20 @@
+workflows:
+  dash-partner-android:
+    name: DASH Partner Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: 22
+      java: 21
+    scripts:
+      - name: Build Android APK
+        script: |
+          cd android-app
+          npm install
+          npx cap sync android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - android-app/android/app/build/outputs/apk/debug/*.apk
